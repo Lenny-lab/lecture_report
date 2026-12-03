@@ -2169,6 +2169,16 @@
 }
 
 </style>
+<!-- Vercel Web Analytics: 统计访问人数与浏览量（仅在线部署时加载，本地 file:// 离线零报错） -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    const vaScript = document.createElement('script');
+    vaScript.defer = true;
+    vaScript.src = '/_vercel/insights/script.js';
+    document.head.appendChild(vaScript);
+  }
+</script>
 </head>
 <body class="canvas-mode">
 <script>

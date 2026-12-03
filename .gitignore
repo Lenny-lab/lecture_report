@@ -1,0 +1,4 @@
+# Ignore archived screenshot zips and OS junk
+逐页截图_*.zip
+.DS_Store
+Thumbs.db

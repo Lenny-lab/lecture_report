@@ -3487,26 +3487,26 @@
 const SPEAKER_NOTES = [
   {
     "id": "p01-cover",
-    "title": "封面：多层电子系统的时间缩放理论",
+    "title": "多层电子系统的时间缩放理论",
     "section": "开场",
     "minutes": 0.4,
-    "purpose": "建立主题与学术定位",
+    "purpose": "介绍吴彦组，并抛出工艺微缩放缓后的提速问题。",
     "talk": [
-      "大家好，我们解读何庭波 2026 年发表在 Science China Information Sciences 的观点论文。",
-      "报告围绕 τ-scaling 展开，重点看工艺微缩放缓后，如何继续缩短计算与通信的时间。"
+      "大家好，我们是吴彦组，我是李一。今天汇报《多层电子系统的时间缩放理论》。",
+      "我们想回答一个问题：当工艺微缩带来的收益放缓，芯片里的计算和设备之间的通信，还能从哪里提速？"
     ],
-    "transition": "先介绍主论文的出处、问题和主要观点。",
-    "cue": "停顿 2 秒，确认大屏显示正常"
+    "transition": "先用论文的两个例子看看作者怎么回答。",
+    "cue": "确认观众屏显示封面，再开始讲。"
   },
   {
     "id": "p02-paper-intro",
-    "title": "论文概览：多层电子系统的时间缩放理论",
+    "title": "论文概览",
     "section": "开场",
     "minutes": 0.6,
-    "purpose": "介绍主论文、研究问题和主要论点",
+    "purpose": "交代主论文出处，介绍芯片与 AI 系统两个案例。",
     "talk": [
-      "这篇观点论文由何庭波撰写，2026 年发表在 Science China Information Sciences。工艺微缩的收益逐渐放缓，作者提出用时间常数 τ 统一衡量不同层次的提速。",
-      "文章用两个案例展开。麒麟芯片通过逻辑折叠缩短关键连线，AI 集群通过统一总线、光互连和三维折叠缩短通信时间。"
+      "这是何庭波 2026 年发表在 Science China Information Sciences 的观点论文。作者用特征时间常数 τ 描述电子系统各层的提速。",
+      "两条线索贯穿全文：麒麟缩短芯片内部的关键连线，AI 系统减少设备之间的通信开销。后面会分别看这两个案例有哪些结果。"
     ],
     "transition": "接着看这次汇报的三条主线。"
   },
@@ -3515,169 +3515,176 @@ const SPEAKER_NOTES = [
     "title": "全场导览：从缩小尺寸到缩短时间",
     "section": "开场",
     "minutes": 0.4,
-    "purpose": "概括理论、工程实现与规模化约束",
+    "purpose": "用三句话交代汇报顺序。",
     "talk": [
-      "今天讲三条线：先看论文怎样用时间常数 τ 描述性能，再看芯片和系统分别怎样缩短关键路径，最后讨论规模化需要解决的散热、3D EDA 等硬约束与 2031 路线图展望。",
-      "最后介绍文献检索和小组分工。"
+      "先解释工艺微缩为什么遇到瓶颈，以及 τ 怎样衡量提速。",
+      "再分别看芯片里的逻辑折叠和系统里的互连。最后讨论这些方法扩大规模的条件，以及论文给出的后续路线。"
     ],
     "transition": "先从互连、功耗与成本三个约束说起。"
   },
   {
     "id": "p03-background",
-    "title": "研究背景：摩尔定律双墙",
+    "title": "工艺微缩放缓后，芯片如何继续提速？",
     "section": "论文解读",
     "minutes": 0.7,
-    "purpose": "抛出物理墙、经济墙与光刻受限问题",
+    "purpose": "把连线延迟、散热与设计成本连到同一个提速问题。",
     "talk": [
-      "晶体管数量增加的同时，互连延迟、功耗和设计成本逐渐限制了微缩带来的性能收益。",
-      "先进 EUV 光刻受限时，固定工艺节点还能通过哪些方式提高芯片性能？"
+      "工艺微缩继续增加晶体管密度，但连线的 RC 延迟、芯片发热和设计开销会限制实际提速。左图展示设计预算的量级，先进节点已到十亿美元级。",
+      "下面三种封装里，2.5D 用中介层在平面上连接裸片，3D 可以垂直连接。作者由此提出，即使在同一工艺节点，也能通过改变连线和通信方式继续提速。"
     ],
     "transition": "时间缩放给出了一套从关键路径出发的分析方法。"
   },
   {
     "id": "p04-tau-theory",
-    "title": "核心理论：τ 时间缩放",
+    "title": "用时间常数 τ 统一衡量四层提速",
     "section": "论文解读",
     "minutes": 0.8,
-    "purpose": "讲清四层统一时间常数模型与 α 因子",
+    "purpose": "用 τ 解释每层的时间开销，用 α 解释代际提速。",
     "talk": [
-      "时间缩放把完成计算或通信所需的时间 τ 作为首要优化目标。",
-      "从晶体管开关到数据中心任务，四个层次的特征时间跨越 12 个数量级。",
-      "预计未来十年，年度缩放因子在移动设备上约为 1.3，自动驾驶约为 1.5，AI Token 生成最高可达 10。"
+      "τ 是完成某个动作所需的代表性时间。晶体管看开关，电路看传播，芯片看计算与访存，系统看通信与同步。用时间作为共同尺度，可以找出哪一层拖慢整体。",
+      "第二个公式说的是代际变化。如果 α 等于 2，下一代完成同样任务的时间就是这一代的一半。",
+      "右侧的 1.3、1.5 和最高 10 是论文按应用给出的预测。移动终端、自动驾驶和 AI 推理各有不同的优化目标。"
     ],
-    "transition": "理论落地分两条线：先看芯片层，再看系统层"
+    "transition": "先看芯片里怎样把一条长路径缩短。"
   },
   {
     "id": "p05-logic-folding",
-    "title": "方法一：LogicFolding 逻辑折叠",
+    "title": "逻辑折叠怎样缩短关键路径",
     "section": "论文解读",
     "minutes": 0.9,
-    "purpose": "通过 2D vs 3D 矢量路径对比，讲清三维折叠缩短连线与压低 τ 的核心原理",
+    "purpose": "借动画比较平面绕线与垂直连线。",
     "talk": [
-      "芯片层方法叫 LogicFolding 逻辑折叠，把相邻触发器间的组合逻辑垂直叠到两片晶圆上，用超细混合键合实现垂直连线。",
-      "连线缩短约 30%，不仅压缩了信号传输时间 τ，还降低了导线寄生电容与翻转能耗。"
+      "先沿动画看信号从起点走到终点。逻辑折叠把相邻触发器之间的一部分组合逻辑放到另一片晶圆，让长的平面连线可以改走垂直路径。",
+      "两片晶圆分别制造，再面对面混合键合。版图还要错开高功耗区域，以降低局部热量集中。",
+      "论文的代表性处理核中，连线长度缩短约 30%。下一页再看芯片在规定测试条件下的结果。"
     ],
-    "transition": "这种折叠架构在真实流片上跑出了什么成绩？"
+    "transition": "现在比较同一工艺节点上的两代麒麟。",
+    "cue": "先让路径动效播一遍。需要解释实物时，打开 Fig. 3 看封装示意和电镜截面，随后关闭图窗。"
   },
   {
     "id": "p07-kirin-results",
-    "title": "实证一：麒麟 2026 成绩单",
+    "title": "麒麟同工艺实测",
     "section": "论文解读",
     "minutes": 0.8,
-    "purpose": "比较同工艺两代芯片，区分峰值频率与等性能功耗",
+    "purpose": "说明同工艺比较的结果，并区分两类测试口径。",
     "talk": [
-      "在完全相同的成熟工艺节点下，麒麟 2026 对比平面架构的 9030 Pro：密度跃升约 55%，峰值频率升到 3.1GHz，同性能功耗直降 41%。",
-      "在论文的比较条件下，面积缩小 37.5%，功率密度下降 5.6%。多层折叠的热预算仍需单独评估。",
-      "等性能功耗在 25 摄氏度下比较。9030 Pro 是 2.75 GHz、1.1 V，麒麟 2026 是 2.50 GHz、0.9 V。"
+      "基线是平面架构的麒麟 9030 Pro。按图上的 155 和 238 计算，晶体管密度增加约 53.5%。在 1.1 V 下，性能核峰值频率从 2.75 升到 3.10 GHz。",
+      "最右边单独看等性能功耗。在 25 °C 下，论文用 9030 Pro 的 2.75 GHz、1.1 V 对比麒麟 2026 的 2.50 GHz、0.9 V。归一功耗从 1 降到 0.59，也就是减少 41%。",
+      "面积减少 37.5%，功率密度减少 5.6%。讲散热时用功率密度的数字。"
     ],
-    "transition": "看完单颗手机芯片，我们把视角放大到吉瓦级 AI 数据中心"
+    "transition": "把视角放到 AI 集群，提速的关键又落到设备之间的通信。"
   },
   {
     "id": "p08-ub-hione",
-    "title": "方法二：UB 统一总线与 Hi-ONE",
+    "title": "UB 简化协议，Hi-ONE 以光代铜",
     "section": "论文解读",
     "minutes": 0.8,
-    "purpose": "解释 AI 集群系统层双引擎",
+    "purpose": "分清协议转换和物理传输两个环节。",
     "talk": [
-      "主论文指出，大型 AI 集群超过 80% 的能耗花在数据搬运。UB 用同一协议连接机箱内外，减少协议转换并提供原生 Load/Store 语义。",
-      "Hi-ONE 近封装光引擎每模块提供 8 Tb/s。线性直驱使用模拟均衡，配合 UB 在协议层容忍较高的链路误码率。"
+      "左侧看协议。传统跨机箱通信要经过多层转换，UB 用统一协议让设备能够直接发起对端内存读写。",
+      "右侧看链路。Hi-ONE 把光引擎放到芯片封装附近，每模块 8 Tb/s。电信号只走一小段，远距离传输交给光纤。"
     ],
-    "transition": "除了协议和光互连，封装拓扑还藏着一个几何死结"
+    "transition": "当一颗芯片的边缘接口接近上限，下一步就要把多颗芯片连起来。"
   },
   {
     "id": "p09-fanout-latency",
-    "title": "从封装扇出到系统互连",
+    "title": "从单卡扇出瓶颈到多机箱超节点",
     "section": "论文解读",
     "minutes": 0.7,
-    "purpose": "用 NVIDIA 教学模型解释封装几何，另外交代华为 UB 时延的比较基线",
+    "purpose": "用 NVIDIA 模型解释边缘布线，并交代论文中 UB 时延的基线。",
     "talk": [
-      "B200 封装展示了单芯片的几何约束：算力布局随面积增长，边缘引出受周长限制。GB200 裸板则展示了两颗 GPU 与 Grace CPU 的板级布局。",
-      "UB 端到端远程访问时延约为 100 纳秒，约为典型 TCP/IP 类协议栈的 1/500。"
+      "左侧是本组做的 NVIDIA B200 封装示意。计算可占用整个面积，沿边布置的 HBM 和接口却受周长限制。切到 GB200 可看板级布局。",
+      "右侧是主论文报告的 UB 远程访问结果，约 100 纳秒。比较基线是典型 TCP/IP 类协议栈的几十微秒，论文给出的时延比约为 1/500。"
     ],
-    "transition": "下面看展会上从加速器到整机柜的展示。"
+    "transition": "下一页看两家厂商怎样把统一互连做成机柜系统。",
+    "cue": "讲 100 ns 时指向右侧的对比基线。"
   },
   {
     "id": "p11-superpod-waic2026",
-    "title": "前沿聚焦：超节点与 WAIC 2026",
+    "title": "WAIC 2026 的两种超节点配置",
     "section": "论文解读",
     "minutes": 0.7,
-    "purpose": "解释超节点本质并衔接 WAIC 2026 行业讨论",
+    "purpose": "用单柜和跨柜两个例子解释超节点。",
     "talk": [
-      "超节点用高速互连把多台设备组织成一个计算资源池。华为案例中，UB 和光互连承担设备间通信，液冷解决机柜散热。",
-      "华为展台标注的 3 微秒对应 1024 卡配置的跨柜往返时延。UB 实测的约 100 纳秒对应端到端远程访问。"
+      "超节点把多台设备通过高速互连组成一个计算资源池。左侧阿里云 AL128 展示单柜 128 卡，右侧华为 Atlas 950 SuperPoD 展示跨柜 1024 卡配置。",
+      "3 微秒是华为展台所示配置的跨柜往返时延。上一页的约 100 纳秒是主论文的远程访问结果，场景和测量口径各自独立。"
     ],
-    "transition": "从样机和展台走向更大规模，还需要解决哪些工程约束？"
+    "transition": "从这些例子继续扩大规模，瓶颈会出现在哪里？"
   },
   {
     "id": "p13-limitations",
-    "title": "我的评价一：五大客观局限",
+    "title": "规模化应用的五类约束",
     "section": "我的评价",
     "minutes": 0.8,
-    "purpose": "说明扩大堆叠规模的工程条件",
+    "purpose": "说明局部成功向更大规模推广时，哪些条件仍需验证。",
     "talk": [
-      "扩大堆叠规模需要同时解决工具链、热管理、晶圆偏差、能耗和复现。谈到提速时，可以比较连线缩短带来的时延收益和垂直互连新增的时延。"
+      "芯片侧重点看三件事：工具链能否自动划分和收敛时序，内部热量能否导出，两片晶圆的工艺差异能否补偿。",
+      "系统侧还要看供电容量和单位任务能耗。跨供应链推广时，也需要测到可比较的良率，并用可复现的基准验证收益。",
+      "用页底一句收束：缩短平面连线省下的时延，要大于垂直互连新增的时延。"
     ],
-    "transition": "这些工程约束决定了芯片和系统路线能否按预期推进。"
+    "transition": "带着这条判断，再看作者对麒麟和 AI 系统给出的路线图。"
   },
   {
     "id": "p14-future-outlook",
-    "title": "十年展望：从麒麟芯片到 AI 系统",
+    "title": "未来十年展望：麒麟与 AI 系统",
     "section": "我的评价",
     "minutes": 0.6,
-    "purpose": "用两条路线区分论文已验证的结果与预测，再回到系统 τ 的优化目标",
+    "purpose": "区分两条路线已有的验证和论文预测。",
     "talk": [
-      "麒麟 2026 已流片，2029 年的 4.0 GHz 属于流片前数据。2031 年的密度目标依赖低温键合和 TSV 下移等工艺进展。作者还预计，在典型使用下，麒麟 SoC 的能效可在三到五年内提升到两倍以上。",
-      "在 AI 系统中，UB 统一远程内存访问协议，Hi-ONE 延长高速传输距离。约 2030 年，昇腾 990 计划引入逻辑折叠，把逻辑电路分到垂直堆叠的不同层。沿这条整体路线，作者预计到 2035 年 AI 硬件集成度增长超过 100 倍。",
-      "两条路线最后回到同一个标准。工艺、封装、存储和互连的改进要传导到整机的系统 τ。下一笔投入应优先解决当前最制约整体速度的环节。"
+      "先看左边麒麟。2026–2027 标为已流片，2028–2029 属于流片前数据，2030–2031 是路线预测。后续多层折叠依赖低温键合、散热与垂直互连工艺。",
+      "再看右边 AI 系统。UB 和 Hi-ONE 是论文给出的系统互连验证。约 2030 年昇腾 990 引入逻辑折叠，以及 2035 年硬件集成度超过 100 倍，都是作者对整体路线的展望。",
+      "两条路线最终都要回到任务用时：优先改进当前最拖慢整机的环节，再看整机的系统 τ 缩短了多少。"
     ],
-    "transition": "这些数据和预测可通过正式发表版本核对。"
+    "transition": "最后说明我们怎么核对主论文，并用哪些文献做了对照。",
+    "cue": "只指年份分界和两条路线的结论，原图细项留到问答。"
   },
   {
     "id": "p16-metadata",
-    "title": "文献溯源一：主论文元数据与关联文献",
+    "title": "主论文记录与两篇对照文献",
     "section": "论文检索",
     "minutes": 0.5,
-    "purpose": "核验真实性与学术坐标",
+    "purpose": "说明主论文如何核验，以及两篇文献各自对照什么。",
     "talk": [
-      "我们用 Web of Science 和 Springer 核对题名、出版信息及 DOI，再用两篇相关研究对照不同的三维集成路线。"
+      "左侧是主论文。我们用 Web of Science 与 Springer 核对题名、作者、出版信息和 DOI。",
+      "右侧第一篇对照三维集成工艺，说明顺序加工的热预算问题。第二篇提供 1 nm 之后的跨层综述，把材料、器件和系统优化放到同一背景。"
     ],
-    "transition": "再看一下具体的检索路径和一个实用工具推荐"
+    "transition": "下一页给出实际用过的 WoS 检索步骤。"
   },
   {
     "id": "p17-search-process",
     "title": "Web of Science 文献检索过程",
     "section": "论文检索",
     "minutes": 0.6,
-    "purpose": "展示 WoS 检索步骤，并提供谷歌学术作为补充入口",
+    "purpose": "按两张截图复现检索到定位主论文的过程。",
     "talk": [
-      "我们在 Web of Science 核心合集中按主题、时间范围和文献类型检索。",
-      "谷歌学术也可以按完整题名查找论文，还可以通过「相关文章」和「被引用次数」继续检索。"
+      "先在 WoS 核心合集中按页上的三个关键词检索。年份限制为 2024–2026，文献类型选 Article。",
+      "本组检索时返回 433 条，主论文排第一。用题名和 DOI 核对后，进入 Springer 的正式版本。谷歌学术可按完整题名补查引用。"
     ],
-    "transition": "接下来说明全组的分工协作"
+    "transition": "最后介绍三位成员各自完成的部分。"
   },
   {
     "id": "p18-teamwork",
     "title": "团队分工",
     "section": "分工协作",
     "minutes": 0.4,
-    "purpose": "透明呈现每人实质贡献",
+    "purpose": "交代三位成员在解读、核验和配图分析上的贡献。",
     "talk": [
-      "我负责主论文解读、三维动画、课件制作和课堂主讲。张皓泽负责 WoS 检索、论文记录核验和对照文献。张渤梁负责筛选配图、绘制对比图，以及分析技术瓶颈和后续演进。"
+      "我负责主论文解读、公式拆解、三维动画和课件制作。",
+      "张皓泽负责复现 WoS 检索、核验论文信息，并筛选两篇对照文献。张渤梁负责整理配图、绘制对比图并撰写技术展望。"
     ],
-    "transition": "感谢聆听，欢迎提问与讨论。"
+    "transition": "我们汇报到这里，下面进入问答。"
   },
   {
     "id": "p20-thanks",
-    "title": "致谢与 Q&A",
+    "title": "感谢聆听",
     "section": "致谢",
     "minutes": 0.3,
-    "purpose": "正式致谢并开启问答交流",
+    "purpose": "用一句话收束主线，并邀请提问。",
     "talk": [
-      "以上就是我们吴彦组对《多层电子系统的时间缩放理论》的全部深度解读与思考。",
-      "感谢老师和各位同学的聆听，欢迎大家提问指正！"
+      "我们的主要收获是：芯片内部可以缩短连线，系统可以减少通信开销，最后都用任务时间检验收益。",
+      "感谢老师和同学们的聆听，欢迎提问。"
     ],
-    "transition": "进入 Q&A 环节",
-    "cue": "停顿 2 秒致谢"
+    "cue": "停在致谢页。问到等性能功耗回第 7 页，问到时延口径回第 9–10 页，问到预测回第 12 页。"
   }
 ];
 window.__SPEAKER_NOTES__ = SPEAKER_NOTES;
@@ -4294,7 +4301,7 @@ window.__pptPresenter=(()=>{
   const storageKey=name=>`guizang-ppt-${name}:${location.pathname}`;
   let mode='deck',session=query.get('session')||Math.random().toString(36).slice(2),audienceWindow=null;
   let channel=null,transportReady=false,popupBlocked=false,audienceOpenedAt=0,lastAckAt=0,lastAckIndex=-1,lastAckSeq=-1,seq=0,lastPingAt=0;
-  let renderedNoteId='',saveTimer=0,noteSize=Number(localStorage.getItem('guizang-ppt-note-size')||17),presenterFrameObserver=null;
+  let renderedNoteId='',showingFinalNote=false,noteSize=Number(localStorage.getItem('guizang-ppt-note-size')||17),presenterFrameObserver=null;
   let elapsed=0,timerRunning=false,timerStartedAt=0,timedSlideIndex=idx,slideTimerStartedAt=0,slideElapsed=Array(total).fill(0);
   let rehearsalActive=false,presenterOverviewOn=false,lowPowerBeforePresenter=window.__lowPowerMode;
   let layoutMode=localStorage.getItem(storageKey('layout'))||'balanced';
@@ -4327,7 +4334,7 @@ window.__pptPresenter=(()=>{
     return parts.join('\n\n')||'—';
   }
   function noteStorageKey(id){return `guizang-ppt-note:${location.pathname}:${id}`;}
-  function loadNoteValue(id,i,n){
+  function loadNoteDraft(id,i){
     const saved=localStorage.getItem(noteStorageKey(id));
     if(saved!==null)return saved;
     const prefix=window.__PPT_LEGACY_NOTE_KEY__;
@@ -4335,7 +4342,7 @@ window.__pptPresenter=(()=>{
       const legacy=localStorage.getItem(`${prefix}:${i}`);
       if(legacy!==null){localStorage.setItem(noteStorageKey(id),legacy);return legacy;}
     }
-    return generatedNote(n);
+    return null;
   }
   function frameUrl(targetMode,i){
     const url=new URL(location.href);url.hash='';
@@ -4471,7 +4478,7 @@ window.__pptPresenter=(()=>{
     document.body.insertAdjacentHTML('beforeend',`<div id="ppt-presenter" data-layout="${layoutMode}" aria-label="演讲者视图">
       <div class="ppt-presenter-top"><div><div class="ppt-presenter-brand">演讲者视图</div><div class="ppt-presenter-meta"><span id="ppt-plan"></span><span id="ppt-section" hidden></span></div></div><div class="ppt-presenter-meta"><span id="ppt-sync" class="ppt-sync" data-state="disconnected" title="表示观众页面的软件同步状态，不代表 HDMI 等物理线缆状态">观众屏 · 未连接</span><button id="ppt-auto-toggle" class="ppt-ui-btn ppt-auto-state" type="button">自动翻页 · 关闭</button><button id="ppt-preflight" class="ppt-ui-btn" type="button">检查</button><button id="ppt-settings" class="ppt-ui-btn" type="button">设置</button><button id="ppt-reopen" class="ppt-ui-btn" type="button">重新打开观众屏</button><button id="ppt-exit" class="ppt-ui-btn" type="button">退出</button></div></div>
       <div class="ppt-presenter-main"><div class="ppt-preview-stack"><div class="ppt-stage-card"><div class="ppt-stage-label"><span>当前页</span><span class="ppt-annotation-tools"><button id="ppt-grid" class="ppt-ui-btn ppt-grid-btn" type="button" aria-pressed="false" title="宫格选页（Esc）"><span class="ppt-grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>宫格</button><button class="ppt-ui-btn" data-ppt-tool="laser" type="button" title="激光笔（L）">激光</button><button class="ppt-ui-btn" data-ppt-tool="circle" type="button" title="圈选（C）">圈选</button><button id="ppt-ink-clear" class="ppt-ui-btn ppt-clear-btn" type="button" title="清除标记（X）">清除</button></span><span id="ppt-current-label"></span></div><div class="ppt-frame-viewport"><iframe id="ppt-current-frame" class="ppt-frame" title="当前页预览"></iframe><canvas id="ppt-presenter-ink" class="ppt-annotation-layer" aria-label="演讲标注层"></canvas></div></div><div class="ppt-stage-card" id="ppt-next-card"><div class="ppt-stage-label"><span>下一页</span><span id="ppt-next-label"></span></div><div class="ppt-frame-viewport"><iframe id="ppt-next-frame" class="ppt-frame ppt-next-frame" title="下一页预览"></iframe></div></div><div id="ppt-presenter-overview" class="ppt-presenter-overview" hidden><div class="ppt-overview-head"><strong>选择页面</strong><button id="ppt-overview-close" class="ppt-ui-btn" type="button">返回预览</button></div><div id="ppt-presenter-overview-grid" class="ppt-overview-grid"></div></div></div>
-      <div class="ppt-notes-card"><div class="ppt-notes-head"><div class="ppt-notes-label">标题</div><div id="ppt-notes-title" class="ppt-notes-title"></div><div class="ppt-purpose-block"><div class="ppt-notes-label">本页目的</div><div id="ppt-notes-purpose" class="ppt-purpose-copy"></div></div><div class="ppt-notes-draft-head"><div><div class="ppt-notes-label">草稿（备注）</div><div id="ppt-note-meta" class="ppt-note-meta"></div></div><span class="ppt-notes-tools"><span id="ppt-saved" class="ppt-saved">已保存</span><button id="ppt-note-smaller" class="ppt-ui-btn" type="button" title="缩小备注字号">A−</button><button id="ppt-note-larger" class="ppt-ui-btn" type="button" title="放大备注字号">A+</button></span></div></div><textarea id="ppt-note-editor" class="ppt-note-editor" spellcheck="false" aria-label="本页演讲备注"></textarea></div></div>
+      <div class="ppt-notes-card"><div class="ppt-notes-head"><div class="ppt-notes-label">标题</div><div id="ppt-notes-title" class="ppt-notes-title"></div><div class="ppt-purpose-block"><div class="ppt-notes-label">本页目的</div><div id="ppt-notes-purpose" class="ppt-purpose-copy"></div></div><div class="ppt-notes-draft-head"><div><div class="ppt-notes-label">演讲提示</div><div id="ppt-note-meta" class="ppt-note-meta"></div></div><span class="ppt-notes-tools"><span id="ppt-saved" class="ppt-saved" role="status"></span><button id="ppt-note-switch" class="ppt-ui-btn" type="button" hidden>查看定稿</button><button id="ppt-note-smaller" class="ppt-ui-btn" type="button" title="缩小备注字号">A−</button><button id="ppt-note-larger" class="ppt-ui-btn" type="button" title="放大备注字号">A+</button></span></div></div><textarea id="ppt-note-editor" class="ppt-note-editor" spellcheck="false" aria-label="本页演讲备注"></textarea></div></div>
       <div class="ppt-presenter-bottom"><div class="ppt-time-dashboard"><div class="ppt-time-stat"><span class="ppt-time-label">已进行</span><strong id="ppt-clock" class="ppt-time-value">00:00</strong><span class="ppt-time-hint">总时长</span></div><div class="ppt-time-stat"><span class="ppt-time-label">本页</span><strong id="ppt-slide-clock" class="ppt-time-value">00:00</strong><span id="ppt-slide-plan" class="ppt-time-hint">计划 —</span></div><div id="ppt-slide-status-box" class="ppt-time-stat"><span id="ppt-slide-status-label" class="ppt-time-label">计划</span><strong id="ppt-slide-status" class="ppt-time-value">—</strong><span id="ppt-slide-status-hint" class="ppt-time-hint">未设置</span></div></div><div class="ppt-control-stack"><div class="ppt-controls"><button id="ppt-first" class="ppt-ui-btn" type="button">首页</button><button id="ppt-prev" class="ppt-ui-btn" type="button">上一页</button><button id="ppt-next" class="ppt-ui-btn" type="button">下一页</button><button id="ppt-last" class="ppt-ui-btn" type="button">尾页</button></div><div class="ppt-session-actions"><button id="ppt-timer-toggle" class="ppt-ui-btn" type="button">开始计时</button><button id="ppt-timer-reset" class="ppt-ui-btn" type="button">重置计时</button><button id="ppt-rehearsal" class="ppt-ui-btn" type="button">排练</button></div></div><div class="ppt-page-state"><strong id="ppt-page-count"></strong><span id="ppt-page-percent"></span></div></div>
       <div id="ppt-dialog" class="ppt-dialog" hidden><div class="ppt-dialog-panel" role="dialog" aria-modal="true"><div class="ppt-dialog-head"><div id="ppt-dialog-title" class="ppt-dialog-title"></div><button id="ppt-dialog-close" class="ppt-ui-btn" type="button">关闭</button></div><div id="ppt-dialog-body" class="ppt-dialog-body"></div></div></div>
     </div>`);
@@ -4492,6 +4499,7 @@ window.__pptPresenter=(()=>{
     document.getElementById('ppt-note-smaller').onclick=()=>setNoteSize(noteSize-1);
     document.getElementById('ppt-note-larger').onclick=()=>setNoteSize(noteSize+1);
     document.getElementById('ppt-note-editor').addEventListener('input',saveNote);
+    document.getElementById('ppt-note-switch').onclick=()=>{showingFinalNote=!showingFinalNote;showNote();};
     document.querySelectorAll('[data-ppt-tool]').forEach(button=>button.onclick=()=>setAnnotationTool(button.dataset.pptTool));
     document.getElementById('ppt-ink-clear').onclick=()=>clearAnnotations(true);
     const ink=document.getElementById('ppt-presenter-ink');
@@ -4504,7 +4512,7 @@ window.__pptPresenter=(()=>{
   }
   function updateShell(){
     if(mode!=='presenter')return;mountShell();
-    const n=noteAt(idx),next=Math.min(idx+1,total-1),id=slideId(idx),editor=document.getElementById('ppt-note-editor');
+    const n=noteAt(idx),next=Math.min(idx+1,total-1),id=slideId(idx);
     const currentFrame=document.getElementById('ppt-current-frame'),nextFrame=document.getElementById('ppt-next-frame');
     if(currentFrame.dataset.slide!==String(idx))updatePreviewFrame(currentFrame,idx);
     if(nextFrame.dataset.slide!==String(next))updatePreviewFrame(nextFrame,next);
@@ -4513,17 +4521,32 @@ window.__pptPresenter=(()=>{
     document.getElementById('ppt-next-label').textContent=idx===total-1?'已到尾页':`${next+1} / ${total}`;
     document.getElementById('ppt-notes-title').textContent=n.title||`第 ${idx+1} 页`;
     document.getElementById('ppt-notes-purpose').textContent=n.purpose||'—';
-    const target=plannedMsAt(idx);document.getElementById('ppt-note-meta').textContent=`建议 ${target?(target/60000).toFixed(1):'—'} 分钟 · ${id}`;
+    const target=plannedMsAt(idx);document.getElementById('ppt-note-meta').textContent=`建议 ${target?(target/60000).toFixed(1):'—'} 分钟`;
     document.getElementById('ppt-page-count').textContent=`第 ${idx+1} / ${total} 页`;
     document.getElementById('ppt-page-percent').textContent=`${Math.round(((idx+1)/total)*100)}%`;
     document.getElementById('ppt-first').disabled=idx===0;document.getElementById('ppt-prev').disabled=idx===0;document.getElementById('ppt-next').disabled=idx===total-1;
     document.getElementById('ppt-last').textContent=idx===total-1?'重新开始':'尾页';
-    if(renderedNoteId!==id){renderedNoteId=id;editor.value=loadNoteValue(id,idx,n);editor.scrollTop=0;document.getElementById('ppt-saved').textContent='已保存';}
+    if(renderedNoteId!==id){renderedNoteId=id;showingFinalNote=false;showNote();}
     if(presenterOverviewOn)buildPresenterOverview();requestAnimationFrame(fitPresenterFrames);renderTimer();updateSyncStatus();
   }
-  function saveNote(){
-    const saved=document.getElementById('ppt-saved');saved.textContent='保存中…';saved.classList.remove('ppt-saved');clearTimeout(saveTimer);
-    saveTimer=setTimeout(()=>{localStorage.setItem(noteStorageKey(renderedNoteId),document.getElementById('ppt-note-editor').value);saved.textContent='已保存';saved.classList.add('ppt-saved');},300);
+  function showNote(){
+    const draft=loadNoteDraft(renderedNoteId,idx),editor=document.getElementById('ppt-note-editor');
+    const hasDraft=draft!==null,finalNote=showingFinalNote||!hasDraft;
+    editor.value=finalNote?generatedNote(noteAt(idx)):draft;
+    editor.readOnly=showingFinalNote&&hasDraft;
+    editor.scrollTop=0;
+    const button=document.getElementById('ppt-note-switch');
+    button.hidden=!hasDraft;
+    button.textContent=showingFinalNote?'返回草稿':'查看定稿';
+    document.getElementById('ppt-saved').textContent=finalNote?'定稿提示':'本地草稿';
+  }
+  function saveNote(event){
+    const status=document.getElementById('ppt-saved');
+    try{
+      localStorage.setItem(noteStorageKey(renderedNoteId),event.target.value);
+      document.getElementById('ppt-note-switch').hidden=false;
+      status.textContent='本地草稿';
+    }catch(e){status.textContent='草稿未保存';}
   }
   function setNoteSize(value,persist=true){noteSize=Math.max(14,Math.min(26,value));document.documentElement.style.setProperty('--ppt-note-size',`${noteSize}px`);if(persist)localStorage.setItem('guizang-ppt-note-size',String(noteSize));}
   function currentElapsed(){return elapsed+(timerRunning?Date.now()-timerStartedAt:0);}
@@ -4793,6 +4816,7 @@ addEventListener('keydown',e=>{
 
 let wheelTO=null,wheelAcc=0;
 addEventListener('wheel',e=>{
+  if(document.body.matches('.ppt-presenter,.ppt-audience,.ppt-preview'))return;
   wheelAcc+=e.deltaY+e.deltaX;
   if(Math.abs(wheelAcc)>50){
     go(idx+(wheelAcc>0?1:-1));wheelAcc=0;
@@ -4803,6 +4827,7 @@ addEventListener('wheel',e=>{
 let tx=0,ty=0;
 addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',e=>{
+  if(document.body.matches('.ppt-presenter,.ppt-audience,.ppt-preview'))return;
   const dx=(e.changedTouches[0].clientX-tx);
   const dy=(e.changedTouches[0].clientY-ty);
   if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){

@@ -1984,7 +1984,15 @@
 .m4-design section p{font-size:clamp(14px,1.22vw,21px);line-height:1.48;color:var(--text-secondary)}
 .m4-benchmark{display:flex;flex-direction:column;min-height:0;max-height:100%;gap:1vh;margin:0}
 .m4-benchmark>a{display:flex;justify-content:center;min-height:0;background:#fff;cursor:zoom-in}
-.m4-benchmark img{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain}
+.m4-chart{position:relative;display:block;width:min(100%,calc(65vh * 1697 / 1110));container-type:inline-size}
+.m4-chart img{display:block;width:100%;height:auto}
+.m4-chart-labels{position:absolute;inset-inline:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:2.8%;pointer-events:none}
+.m4-chart-labels.top{top:48%}
+.m4-chart-labels.bottom{top:96.8%}
+.m4-chart-labels>span{display:flex;align-items:center;justify-content:center;gap:.5cqw;background:#fff;white-space:nowrap;color:#171a1d;font-size:1.58cqw;font-weight:700;line-height:1}
+.m4-chart-labels small{color:#454952;font-size:.98cqw;font-weight:500}
+#tau-lightbox .m4-chart{width:100%}
+#tau-lightbox .m4-chart img{width:100%;height:auto;max-width:none;max-height:none}
 .m4-benchmark figcaption{display:flex;justify-content:space-between;gap:1vw;font-size:clamp(12px,1.05vw,18px);line-height:1.3;color:var(--text-secondary)}
 .m4-summary{display:grid;gap:1vh}
 .m4-summary>p{font-size:clamp(16px,1.32vw,23px);line-height:1.45;color:var(--text-primary)}
@@ -2121,6 +2129,7 @@
 #tau-lightbox .lb-stage{padding:2vh 2vw;display:flex;align-items:center;justify-content:center;min-height:0;overflow:auto;background:var(--paper)}
 #tau-lightbox .lb-stage img,#tau-lightbox .lb-stage video{display:block;max-width:86vw;max-height:78vh;width:auto;height:auto;object-fit:contain}
 #tau-lb-svg{width:min(86vw,100vh)}
+#tau-lb-svg:has(>.m4-chart){width:min(86vw,calc(78vh * 1697 / 1110))}
 #tau-lb-svg svg{display:block;width:100%;height:auto;max-height:78vh}
 #tau-lightbox .lb-stage [hidden]{display:none}
 .tau-card.accent .tau-list li::before{background:var(--accent-on)}
@@ -3135,8 +3144,20 @@
           </div>
         </div>
         <figure class="m4-benchmark">
-          <a href="images/12-m4-bench-overview.webp" aria-label="放大 MiniMax M4 跑分图">
-            <img src="images/12-m4-bench-overview.webp" width="1697" height="1110" alt="MiniMax M4 在编程、智能体、后训练、金融和网页设计等六项基准上的评测结果">
+          <a href="images/12-m4-bench-overview.webp" data-lightbox-chart aria-label="放大 MiniMax M4 跑分图">
+            <span class="m4-chart">
+              <img src="images/12-m4-bench-overview.webp" width="1697" height="1110" alt="MiniMax M4 六项基准评测结果">
+              <span class="m4-chart-labels top">
+                <span>前沿编程 <small>FrontierCode-AA 2.0</small></span>
+                <span>网页开发 <small>Code Arena (WebDev)</small></span>
+                <span>智能体竞技 <small>Agent Arena</small></span>
+              </span>
+              <span class="m4-chart-labels bottom">
+                <span>后训练能力 <small>Posttrain Bench v1.2</small></span>
+                <span>金融智能体 <small>Finance Agent v2.1</small></span>
+                <span>网页设计 <small>Design Arena (HTML)</small></span>
+              </span>
+            </span>
           </a>
           <figcaption><strong>MiniMax 官方模型评测</strong><span>点击图片放大</span></figcaption>
         </figure>
@@ -5245,19 +5266,19 @@ window.__pptPresenter?.initMode();
 
   let lastTrigger = null;
   function openLightbox(src, title) {
-    const isVector = src instanceof SVGSVGElement;
-    const isVideo = !isVector && /\.mp4(\?|$)/i.test(src);
+    const isEmbedded = src instanceof Element;
+    const isVideo = !isEmbedded && /\.mp4(\?|$)/i.test(src);
     titleEl.textContent = title || '原图预览';
-    svgEl.hidden = !isVector;
+    svgEl.hidden = !isEmbedded;
     svgEl.replaceChildren();
-    imgEl.hidden = isVideo || isVector;
+    imgEl.hidden = isVideo || isEmbedded;
     vidEl.hidden = !isVideo;
     if (!isVideo) {
       vidEl.pause();
       vidEl.removeAttribute('src');
     }
     if (imgEl.hidden) imgEl.removeAttribute('src');
-    if (isVector) {
+    if (isEmbedded) {
       svgEl.append(src.cloneNode(true));
     } else if (isVideo) {
       vidEl.src = src;
@@ -5291,7 +5312,7 @@ window.__pptPresenter?.initMode();
     if (!trigger) return;
     const src = trigger.hasAttribute('data-lightbox-svg')
       ? trigger.closest('.p11-center-col')?.querySelector('.p11-center-svg svg')
-      : trigger.getAttribute('href');
+      : trigger.matches('[data-lightbox-chart]') ? trigger.querySelector('.m4-chart') : trigger.getAttribute('href');
     if (!src) return;
     e.preventDefault();
     e.stopPropagation();

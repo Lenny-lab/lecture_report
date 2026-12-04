@@ -3127,19 +3127,19 @@
       </header>
       <div class="m4-grid" data-anim="grid">
         <div class="m4-design">
-          <p class="m4-intro">UB 和 Hi-ONE 优化设备间的数据传输。长上下文推理还要等待历史缓存读到位，M4 从这段等待入手。</p>
+          <p class="m4-intro">统一总线和近封装光互连优化设备间的数据传输。长上下文推理还要等历史缓存读到位，M4 从这段等待入手。</p>
           <section>
-            <h3>MSA2 少存、少读</h3>
-            <p>共享键值缓存（KV Cache），减少每个 token 的缓存需求。稀疏注意力只读当前计算需要的缓存块。</p>
+            <h3>稀疏注意力减少缓存需求</h3>
+            <p>共享键值缓存，减少每个词元的缓存需求。计算时只读当前需要的缓存块。</p>
           </section>
           <section>
-            <h3>MFlashKV 边算边读</h3>
-            <p>常用缓存留在高带宽显存（HBM），大部分缓存放入 SSD。当前层计算时，提前读取后续层需要的数据。</p>
+            <h3>缓存预读让计算少等</h3>
+            <p>常用缓存留在高带宽显存，大部分放入固态硬盘。当前层计算时，提前读取后续层需要的数据。</p>
           </section>
           <div class="m4-summary">
-            <p class="m4-takeaway"><strong>回到时间缩放</strong>　把可并行的缓存读取移出关键路径，减少生成下一个 token 前的等待。</p>
+            <p class="m4-takeaway"><strong>回到时间缩放</strong>　把可并行的缓存读取移出关键路径，减少生成下一个词元前的等待。</p>
             <p class="m4-platform">MiniMax 公布了昇腾 950DT 的部署结果，并提到真武 M890 超节点。</p>
-            <a class="tau-evidence-link m4-source" href="https://www.minimax.cn/blog/m4" target="_blank" rel="noopener">MiniMax 官方发布说明 · MSA2 与 MFlashKV</a>
+            <a class="tau-evidence-link m4-source" href="https://www.minimax.cn/blog/m4" target="_blank" rel="noopener">MiniMax 官方发布说明 · 注意力与缓存设计</a>
           </div>
         </div>
         <figure class="m4-benchmark">
@@ -3698,8 +3698,8 @@ const SPEAKER_NOTES = [
     "purpose": "把论文对通信延迟的关注，接到 M4 推理时的缓存等待。",
     "talk": [
       "前面看的是设备之间怎样少等通信。到了长上下文推理，还要看计算是否在等历史缓存。M4 从模型结构和读取调度两处减少这段等待。",
-      "MSA2 减少需要保存和读取的数据。MFlashKV 让计算与之后要用的缓存读取并行。就像后一道工序要用的材料，可以趁当前工序还在做时先备好。",
-      "这就接回时间缩放：看生成下一个 token 的关键路径，减少必须排队等待的部分。MiniMax 公布了昇腾 950DT 的部署结果，并提到真武 M890 超节点。"
+      "稀疏注意力减少需要保存和读取的数据。缓存预读让当前计算与后续缓存读取并行。就像后一道工序要用的材料，可以趁当前工序还在做时先备好。",
+      "这就接回时间缩放：看生成下一个词元的关键路径，减少必须等待的部分。MiniMax 公布了昇腾 950DT 的部署结果，并提到真武 M890 超节点。"
     ],
     "transition": "这个案例压缩了访存等待。再往更大规模走，还要面对哪些系统约束？"
   },

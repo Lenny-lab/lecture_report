@@ -1092,6 +1092,7 @@
   body.ppt-preview #hint,body.ppt-preview #nav{display:none!important}
   body.ppt-audience{cursor:none}
   body.ppt-preview{pointer-events:none}body.ppt-preview #deck{transition:none!important}
+  body.ppt-preview #tau-topnav{pointer-events:auto}
   body.ppt-presenter>#deck,body.ppt-presenter>#nav,body.ppt-presenter>#hint,
   body.ppt-presenter>.bg{visibility:hidden}
   #ppt-presenter{position:fixed;inset:0;z-index:90;display:none;min-width:0;min-height:0;overflow:hidden;background:#101216;color:#f5f6f7;font-family:Inter,"Noto Sans SC",sans-serif}
@@ -4190,7 +4191,9 @@ nav.addEventListener('mouseleave', scheduleHideDock);
 dockPreview.addEventListener('mouseenter', () => clearTimeout(dockHideTimer));
 dockPreview.addEventListener('mouseleave', scheduleHideDock);
 
-window.__deckGo = (n) => go(n, {force:true});
+window.__deckGo = (n) => {
+  if(!window.__pptPresenter?.sendPreviewNavigation('page',n))go(n,{force:true});
+};
 window.__syncTopNav = function(i, tot) {
   const n = tot || total;
   const cur = Math.max(0, Math.min(n - 1, Number(i) || 0));
@@ -4685,7 +4688,10 @@ window.__pptPresenter=(()=>{
   function initTransport(){
     if(transportReady)return;transportReady=true;
     if('BroadcastChannel'in window){try{channel=new BroadcastChannel(channelName());channel.onmessage=e=>receive(e.data);}catch(e){}}
-    addEventListener('message',e=>receive(e.data));
+    addEventListener('message',e=>{
+      if(e.data?.role==='preview')receivePreviewNavigation(e);
+      else receive(e.data);
+    });
     addEventListener('storage',e=>{if(e.key===syncKey()&&e.newValue){try{receive(JSON.parse(e.newValue));}catch(err){}}});
   }
   function emit(payload,{persist=true}={}){
@@ -4717,6 +4723,24 @@ window.__pptPresenter=(()=>{
   function receivePreview(message){
     if(!message||message.__guizangPptSync!==1||message.session!==session||message.role!=='presenter'||message.type!=='preview-goto')return;
     go(Number(message.index),{force:true});
+  }
+  function sendPreviewNavigation(action,value){
+    if(mode!=='preview')return false;
+    parent.postMessage({__guizangPptSync:1,session,role:'preview',type:'preview-navigation',action,value},'*');
+    return true;
+  }
+  function receivePreviewNavigation(event){
+    const message=event.data;
+    if(mode!=='presenter'||message.__guizangPptSync!==1||message.session!==session||message.type!=='preview-navigation'||!Number.isFinite(message.value))return;
+    const frames=[document.getElementById('ppt-current-frame'),document.getElementById('ppt-next-frame')];
+    const source=frames.find(frame=>frame?.contentWindow===event.source);
+    if(!source||!canNavigateByGesture(source))return;
+    if(message.action==='wheel')scrollDeck(message.value);
+    if(message.action==='swipe'&&Math.abs(message.value)===1)go(idx+message.value);
+    if(message.action==='page'&&Number.isInteger(message.value)){
+      go(message.value,{force:true});
+      if(document.activeElement===source)source.blur();
+    }
   }
   function sendGoto(force=false){
     if(mode!=='presenter'||audienceFrozen)return;if(force||lastAckIndex!==idx)seq++;
@@ -4792,7 +4816,7 @@ window.__pptPresenter=(()=>{
     renderTimer();renderInks();updateAutoAdvance();
     if(mode==='presenter'&&Date.now()-lastPingAt>900){lastPingAt=Date.now();if(audienceWindow?.closed)updateSyncStatus();emit({type:'ping',index:idx,seq});updateSyncStatus();}
   },250);
-  return{initMode,onSlideChange,handleKey,slideLabel,enterPresenter,reopenAudience,toggleOverview:togglePresenterOverview,debugState:()=>({mode,idx,session,syncState:syncState(),timerRunning,rehearsalActive,presenterOverviewOn,autoEnabled,autoGlobalSeconds,autoRemainingMs,screenMode,annotationTool,circles:[...circles],audienceCircles:[...audienceCircles],layoutMode})};
+  return{initMode,onSlideChange,handleKey,slideLabel,enterPresenter,reopenAudience,sendPreviewNavigation,toggleOverview:togglePresenterOverview,debugState:()=>({mode,idx,session,syncState:syncState(),timerRunning,rehearsalActive,presenterOverviewOn,autoEnabled,autoGlobalSeconds,autoRemainingMs,screenMode,annotationTool,circles:[...circles],audienceCircles:[...audienceCircles],layoutMode})};
 })();
 /* =============== /演讲者模式 / 观众屏同步 =============== */
 
@@ -4815,23 +4839,38 @@ addEventListener('keydown',e=>{
 });
 
 let wheelTO=null,wheelAcc=0;
-addEventListener('wheel',e=>{
-  if(document.body.matches('.ppt-presenter,.ppt-audience,.ppt-preview'))return;
-  wheelAcc+=e.deltaY+e.deltaX;
+function canNavigateByGesture(target){
+  if(overviewOn||document.body.classList.contains('ppt-audience'))return false;
+  if(!document.body.classList.contains('ppt-presenter'))return true;
+  return document.getElementById('ppt-dialog').hidden&&document.getElementById('ppt-presenter-overview').hidden&&!target?.closest?.('.ppt-notes-card');
+}
+function scrollDeck(delta){
+  wheelAcc+=delta;
   if(Math.abs(wheelAcc)>50){
     go(idx+(wheelAcc>0?1:-1));wheelAcc=0;
   }
   clearTimeout(wheelTO);wheelTO=setTimeout(()=>wheelAcc=0,150);
+}
+addEventListener('wheel',e=>{
+  if(e.ctrlKey||!canNavigateByGesture(e.target))return;
+  const delta=e.deltaY+e.deltaX;
+  if(!window.__pptPresenter.sendPreviewNavigation('wheel',delta))scrollDeck(delta);
 },{passive:true});
 
-let tx=0,ty=0;
-addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+let touchStart=null;
+addEventListener('touchstart',e=>{
+  touchStart=e.touches.length===1&&canNavigateByGesture(e.target)?e.touches[0]:null;
+},{passive:true});
+addEventListener('touchcancel',()=>{touchStart=null;},{passive:true});
 addEventListener('touchend',e=>{
-  if(document.body.matches('.ppt-presenter,.ppt-audience,.ppt-preview'))return;
-  const dx=(e.changedTouches[0].clientX-tx);
-  const dy=(e.changedTouches[0].clientY-ty);
+  const start=touchStart;
+  touchStart=null;
+  if(!start||!canNavigateByGesture(e.target))return;
+  const dx=e.changedTouches[0].clientX-start.clientX;
+  const dy=e.changedTouches[0].clientY-start.clientY;
   if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){
-    go(idx+(dx<0?1:-1));
+    const direction=dx<0?1:-1;
+    if(!window.__pptPresenter.sendPreviewNavigation('swipe',direction))go(idx+direction);
   }
 },{passive:true});
 

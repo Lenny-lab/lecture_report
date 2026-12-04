@@ -1975,6 +1975,23 @@
 [data-slide-id='p11-superpod-waic2026'] .p11-kpi-s{font-size:clamp(10.5px,.76vw,13px);line-height:1.28;color:var(--text-secondary)}
 [data-slide-id='p11-superpod-waic2026'] .p11-card.accent .p11-kpi-s{color:rgba(var(--accent-on-rgb),.86)}
 
+.m4-content{display:flex;flex:1;flex-direction:column;gap:3.2vh;min-height:0}
+.m4-intro{font-size:clamp(16px,1.38vw,24px);line-height:1.45;color:var(--text-secondary)}
+.m4-grid{display:grid;grid-template-columns:minmax(0,37fr) minmax(0,63fr);gap:1.7vw;min-height:0;align-items:start}
+.m4-design{display:grid;gap:2.55vh}
+.m4-design section{background:var(--grey-1);padding:1.65vh 1.2vw;border-left:3px solid var(--accent);display:flex;flex-direction:column;gap:.75vh}
+.m4-content h3{font-size:clamp(18px,1.55vw,27px);font-weight:650;line-height:1.22;color:var(--accent-ink)}
+.m4-design section p{font-size:clamp(14px,1.22vw,21px);line-height:1.48;color:var(--text-secondary)}
+.m4-benchmark{display:flex;flex-direction:column;min-height:0;max-height:100%;gap:1vh;margin:0}
+.m4-benchmark>a{display:flex;justify-content:center;min-height:0;background:#fff;cursor:zoom-in}
+.m4-benchmark img{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain}
+.m4-benchmark figcaption{display:flex;justify-content:space-between;gap:1vw;font-size:clamp(12px,1.05vw,18px);line-height:1.3;color:var(--text-secondary)}
+.m4-summary{display:grid;gap:1vh}
+.m4-summary>p{font-size:clamp(16px,1.32vw,23px);line-height:1.45;color:var(--text-primary)}
+.m4-summary blockquote{margin:0;padding:1.3vh 1.2vw;color:var(--accent-on);background:var(--accent);font-size:clamp(16px,1.36vw,24px);line-height:1.4}
+.m4-summary blockquote span{white-space:nowrap}
+.m4-source{justify-self:start;font-size:clamp(11px,.85vw,14px);line-height:1.35}
+
 [data-slide-id='p13-limitations'] .tau-limit-ttl{font-size:clamp(17px,1.4vw,27px)}
 [data-slide-id='p13-limitations'] .tau-limit-desc{font-size:clamp(16px,1.24vw,24px);line-height:1.5}
 
@@ -2228,13 +2245,13 @@
     <button type="button" class="tn-tab" data-range="2,2" onclick="window.__deckGo && window.__deckGo(2)">总览</button>
     <button type="button" class="tn-tab" data-range="3,4" onclick="window.__deckGo && window.__deckGo(3)">背景与理论</button>
     <button type="button" class="tn-tab" data-range="5,6" onclick="window.__deckGo && window.__deckGo(5)">芯片层 3D</button>
-    <button type="button" class="tn-tab" data-range="7,9" onclick="window.__deckGo && window.__deckGo(7)">系统与超节点</button>
-    <button type="button" class="tn-tab" data-range="10,11" onclick="window.__deckGo && window.__deckGo(10)">评价与展望</button>
-    <button type="button" class="tn-tab" data-range="12,13" onclick="window.__deckGo && window.__deckGo(12)">文献溯源</button>
-    <button type="button" class="tn-tab" data-range="14,14" onclick="window.__deckGo && window.__deckGo(14)">团队分工</button>
-    <button type="button" class="tn-tab" data-range="15,15" onclick="window.__deckGo && window.__deckGo(15)">致谢</button>
+    <button type="button" class="tn-tab" data-range="7,10" onclick="window.__deckGo && window.__deckGo(7)">系统与超节点</button>
+    <button type="button" class="tn-tab" data-range="11,12" onclick="window.__deckGo && window.__deckGo(11)">评价与展望</button>
+    <button type="button" class="tn-tab" data-range="13,14" onclick="window.__deckGo && window.__deckGo(13)">文献溯源</button>
+    <button type="button" class="tn-tab" data-range="15,15" onclick="window.__deckGo && window.__deckGo(15)">团队分工</button>
+    <button type="button" class="tn-tab" data-range="16,16" onclick="window.__deckGo && window.__deckGo(16)">致谢</button>
   </nav>
-  <div class="tn-count" id="tau-tn-count">01 / 16</div>
+  <div class="tn-count" id="tau-tn-count">01 / 17</div>
   <div class="tn-prog" id="tau-tn-prog"></div>
 </header>
 <div id="deck">
@@ -2245,7 +2262,7 @@
     <canvas class="ascii-bg" aria-hidden="true"></canvas>
     <div class="chrome-min">
       <div class="l">SCI. CHINA INF. SCI. · 2026 · VOL. 69(8): 183401</div>
-      <div class="r">FINAL PRESENTATION · 01 / 16</div>
+      <div class="r">FINAL PRESENTATION · 01 / 17</div>
     </div>
     <div class="tau-cover-content">
       <div class="tau-cover-hero">
@@ -2270,7 +2287,7 @@
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">PAPER OVERVIEW · 论文概览</div>
-      <div class="r">02 / 16</div>
+      <div class="r">02 / 17</div>
     </div>
     <div class="paper-intro">
       <div data-anim="head" class="tau-head">
@@ -2320,7 +2337,7 @@
       <div class="half b-accent" style="padding:9.2vh 3.4vw 8.6vh;justify-content:center;position:relative;overflow:hidden">
         <canvas class="ascii-bg" aria-hidden="true"></canvas>
         <div class="chrome-min" style="margin-bottom:0;position:relative;z-index:1">
-          <div class="l">03 / 16</div>
+          <div class="l">03 / 17</div>
           <div class="r">OVERVIEW · 核心主线</div>
         </div>
         <div data-anim="manifesto" style="display:flex;flex-direction:column;gap:1.8vh;position:relative;z-index:1">
@@ -2358,7 +2375,7 @@
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">01 · RESEARCH PROBLEM · 背景与核心问题</div>
-      <div class="r">04 / 16</div>
+      <div class="r">04 / 17</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:1.8vh;min-height:0">
       <div data-anim="head" class="tau-head">
@@ -2436,7 +2453,7 @@
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">01 · CORE THEORY · τ-SCALING FRAMEWORK</div>
-      <div class="r">05 / 16</div>
+      <div class="r">05 / 17</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto auto 1fr;gap:1.5vh;min-height:0">
       <div data-anim="head" class="tau-head">
@@ -2506,7 +2523,7 @@
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">01 · METHOD I · CHIP-LAYER LOGICFOLDING</div>
-      <div class="r">06 / 16</div>
+      <div class="r">06 / 17</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:2.2vh;min-height:0">
       <div data-anim="head" class="tau-head">
@@ -2660,7 +2677,7 @@
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">01 · SILICON RESULTS I · KIRIN 2026 VS KIRIN 9030 PRO</div>
-      <div class="r">07 / 16</div>
+      <div class="r">07 / 17</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr auto;gap:1.8vh;min-height:0">
       <div data-anim="head" class="tau-head">
@@ -2770,7 +2787,7 @@
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">01 · METHOD II · SYSTEM-LAYER UB &amp; HI-ONE</div>
-      <div class="r">08 / 16</div>
+      <div class="r">08 / 17</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:1.8vh;min-height:0">
       <div data-anim="head" class="tau-head">
@@ -2878,7 +2895,7 @@
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">01 · SILICON RESULTS II · FAN-OUT DILEMMA &amp; 500× LATENCY</div>
-      <div class="r">09 / 16</div>
+      <div class="r">09 / 17</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:2vh;min-height:0">
       <div data-anim="head" class="tau-head">
@@ -2954,7 +2971,7 @@
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">01 · FRONTIER FOCUS · SUPERPOD &amp; WAIC 2026</div>
-      <div class="r">10 / 16</div>
+      <div class="r">10 / 17</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto auto 1fr;gap:1.8vh;min-height:0">
       <div data-anim="head" class="tau-head">
@@ -3088,12 +3105,53 @@
 </section>
 
 
+<!-- ============ P12 · S15 超节点应用案例 · MiniMax M4 ============ -->
+<section class="slide" data-layout="S15" data-slide-id="p12-minimax-m4">
+  <div class="canvas-card">
+    <div class="chrome-min">
+      <div class="l">01 · SYSTEM CASE STUDY</div>
+      <div class="r">11 / 17</div>
+    </div>
+    <div class="m4-content">
+      <header class="tau-head" data-anim="head">
+        <div class="t-cat accent">超节点应用案例</div>
+        <h2 class="tau-h2">MiniMax M4: 算力约束下的智能前沿</h2>
+      </header>
+      <div class="m4-grid" data-anim="grid">
+        <div class="m4-design">
+          <p class="m4-intro">长上下文会占用更多高带宽显存（HBM）。M4 同时改动了注意力和缓存管理。</p>
+          <section>
+            <h3>MSA2 减少缓存需求</h3>
+            <p>共享键值缓存（KV Cache），用稀疏注意力只读取当前计算需要的缓存块。</p>
+          </section>
+          <section>
+            <h3>MFlashKV 提前读取缓存</h3>
+            <p>大部分缓存放在 SSD，常用缓存块和索引留在 HBM。计算当前层时，预读后续层需要的数据。</p>
+          </section>
+          <div class="m4-summary">
+            <p><strong>设计总结</strong>　减少显存占用，把可并行的 SSD 读取移出解码的关键路径。</p>
+            <blockquote><strong>M4 能充分利用国产芯片，包括华为的 950DT 和平头哥的<span>真武 M890</span> 超节点</strong></blockquote>
+            <a class="tau-evidence-link m4-source" href="https://www.minimax.cn/blog/m4" target="_blank" rel="noopener">引文来源：MiniMax 官方发布说明「MSA2 &amp; MFlashKV」</a>
+          </div>
+        </div>
+        <figure class="m4-benchmark">
+          <a href="images/12-m4-bench-overview.webp" aria-label="放大 MiniMax M4 跑分图">
+            <img src="images/12-m4-bench-overview.webp" width="1697" height="1110" alt="MiniMax M4 在编程、智能体、后训练、金融和网页设计等六项基准上的评测结果">
+          </a>
+          <figcaption><strong>MiniMax 官方模型评测</strong><span>点击图片放大</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <!-- ============ P13 · S16 我的评价（二）· 客观局限与五大刚性约束（零重叠重构版） ============ -->
 <section class="slide" data-layout="S16" data-slide-id="p13-limitations">
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">02 · EVALUATION I · LIMITATIONS &amp; CONSTRAINTS</div>
-      <div class="r">11 / 16</div>
+      <div class="r">12 / 17</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr auto;gap:2vh;min-height:0">
       <div data-anim="head" class="tau-head">
@@ -3140,7 +3198,7 @@
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">02 · EVALUATION II · FUTURE OUTLOOK (2026–2035)</div>
-      <div class="r">12 / 16</div>
+      <div class="r">13 / 17</div>
     </div>
     <div class="p14-main">
       <div data-anim="head" class="tau-head">
@@ -3206,7 +3264,7 @@
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">03 · LITERATURE VERIFICATION I · METADATA &amp; CONTEXT</div>
-      <div class="r">13 / 16</div>
+      <div class="r">14 / 17</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:2vh;min-height:0">
       <div data-anim="head" class="tau-head">
@@ -3267,7 +3325,7 @@
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">03 · LITERATURE VERIFICATION II · WEB OF SCIENCE</div>
-      <div class="r">14 / 16</div>
+      <div class="r">15 / 17</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:2vh;min-height:0">
       <div data-anim="head" class="tau-head">
@@ -3316,7 +3374,7 @@
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">04 · TEAMWORK · RESPONSIBILITIES</div>
-      <div class="r">15 / 16</div>
+      <div class="r">16 / 17</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:2.8vh;min-height:0">
       <div data-anim="head" class="tau-head">
@@ -3363,7 +3421,7 @@
     <canvas class="ascii-bg" aria-hidden="true"></canvas>
     <div class="chrome-min">
       <div class="l">WU YAN GROUP · END OF PRESENTATION</div>
-      <div class="r">THANK YOU · 16 / 16</div>
+      <div class="r">THANK YOU · 17 / 17</div>
     </div>
     <div class="tau-closing">
       <div class="tau-closing-heading">
@@ -3610,7 +3668,20 @@ const SPEAKER_NOTES = [
       "超节点把多台设备通过高速互连组成一个计算资源池。左侧阿里云 AL128 展示单柜 128 卡，右侧华为 Atlas 950 SuperPoD 展示跨柜 1024 卡配置。",
       "3 微秒是华为展台所示配置的跨柜往返时延。上一页的约 100 纳秒是主论文的远程访问结果，场景和测量口径各自独立。"
     ],
-    "transition": "从这些例子继续扩大规模，瓶颈会出现在哪里？"
+    "transition": "看完超节点怎么连接多张卡，接下来用 MiniMax M4 看一个模型如何减少推理等待。"
+  },
+  {
+    "id": "p12-minimax-m4",
+    "title": "MiniMax M4: 算力约束下的智能前沿",
+    "section": "论文解读",
+    "minutes": 0.5,
+    "purpose": "用 M4 说明显存受限时，模型和推理系统如何共同缩短访存等待。",
+    "talk": [
+      "长上下文要保存大量键值缓存。MSA2 减少缓存需求，MFlashKV 把多数缓存移到 SSD，让显存留给常用数据。",
+      "提前读出后续层需要的缓存，SSD 读取就可以和当前层计算重叠，减少解码必须等待的时间。右图是 MiniMax 公布的六项模型能力评测，分数反映各基准任务的表现。",
+      "MiniMax 公布了昇腾 950DT 上的部署结果，也提到真武 M890 超节点。前一页展示的是产品配置，MiniMax 的公开发布未指明这些展出配置就是测试配置。"
+    ],
+    "transition": "这个案例压缩了访存等待。再往更大规模走，还要面对哪些系统约束？"
   },
   {
     "id": "p13-limitations",

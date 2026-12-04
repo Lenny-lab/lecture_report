@@ -1995,9 +1995,8 @@
 #tau-lightbox .m4-chart img{width:100%;height:auto;max-width:none;max-height:none}
 .m4-benchmark figcaption{display:flex;justify-content:space-between;gap:1vw;font-size:clamp(12px,1.05vw,18px);line-height:1.3;color:var(--text-secondary)}
 .m4-summary{display:grid;gap:1vh}
-.m4-summary>p{font-size:clamp(16px,1.32vw,23px);line-height:1.45;color:var(--text-primary)}
-.m4-summary blockquote{margin:0;padding:1.3vh 1.2vw;color:var(--accent-on);background:var(--accent);font-size:clamp(16px,1.36vw,24px);line-height:1.4}
-.m4-summary blockquote span{white-space:nowrap}
+.m4-takeaway{padding:1.3vh 1.2vw;color:var(--accent-on);background:var(--accent);font-size:clamp(16px,1.36vw,24px);line-height:1.4}
+.m4-platform{font-size:clamp(13px,1.01vw,17px);line-height:1.45;color:var(--text-secondary)}
 .m4-source{justify-self:start;font-size:clamp(11px,.85vw,14px);line-height:1.35}
 
 [data-slide-id='p13-limitations'] .tau-limit-ttl{font-size:clamp(17px,1.4vw,27px)}
@@ -3128,19 +3127,19 @@
       </header>
       <div class="m4-grid" data-anim="grid">
         <div class="m4-design">
-          <p class="m4-intro">长上下文会占用更多高带宽显存（HBM）。M4 同时改动了注意力和缓存管理。</p>
+          <p class="m4-intro">UB 和 Hi-ONE 优化设备间的数据传输。长上下文推理还要等待历史缓存读到位，M4 从这段等待入手。</p>
           <section>
-            <h3>MSA2 减少缓存需求</h3>
-            <p>共享键值缓存（KV Cache），用稀疏注意力只读取当前计算需要的缓存块。</p>
+            <h3>MSA2 少存、少读</h3>
+            <p>共享键值缓存（KV Cache），减少每个 token 的缓存需求。稀疏注意力只读当前计算需要的缓存块。</p>
           </section>
           <section>
-            <h3>MFlashKV 提前读取缓存</h3>
-            <p>大部分缓存放在 SSD，常用缓存块和索引留在 HBM。计算当前层时，预读后续层需要的数据。</p>
+            <h3>MFlashKV 边算边读</h3>
+            <p>常用缓存留在高带宽显存（HBM），大部分缓存放入 SSD。当前层计算时，提前读取后续层需要的数据。</p>
           </section>
           <div class="m4-summary">
-            <p><strong>设计总结</strong>　减少显存占用，把可并行的 SSD 读取移出解码的关键路径。</p>
-            <blockquote><strong>M4 能充分利用国产芯片，包括华为的 950DT 和平头哥的<span>真武 M890</span> 超节点</strong></blockquote>
-            <a class="tau-evidence-link m4-source" href="https://www.minimax.cn/blog/m4" target="_blank" rel="noopener">引文来源：MiniMax 官方发布说明「MSA2 &amp; MFlashKV」</a>
+            <p class="m4-takeaway"><strong>回到时间缩放</strong>　把可并行的缓存读取移出关键路径，减少生成下一个 token 前的等待。</p>
+            <p class="m4-platform">MiniMax 公布了昇腾 950DT 的部署结果，并提到真武 M890 超节点。</p>
+            <a class="tau-evidence-link m4-source" href="https://www.minimax.cn/blog/m4" target="_blank" rel="noopener">MiniMax 官方发布说明 · MSA2 与 MFlashKV</a>
           </div>
         </div>
         <figure class="m4-benchmark">
@@ -3696,11 +3695,11 @@ const SPEAKER_NOTES = [
     "title": "MiniMax M4: 算力约束下的智能前沿",
     "section": "论文解读",
     "minutes": 0.5,
-    "purpose": "用 M4 说明显存受限时，模型和推理系统如何共同缩短访存等待。",
+    "purpose": "把论文对通信延迟的关注，接到 M4 推理时的缓存等待。",
     "talk": [
-      "长上下文要保存大量键值缓存。MSA2 减少缓存需求，MFlashKV 把多数缓存移到 SSD，让显存留给常用数据。",
-      "提前读出后续层需要的缓存，SSD 读取就可以和当前层计算重叠，减少解码必须等待的时间。右图是 MiniMax 公布的六项模型能力评测，分数反映各基准任务的表现。",
-      "MiniMax 公布了昇腾 950DT 上的部署结果，也提到真武 M890 超节点。前一页展示的是产品配置，MiniMax 的公开发布未指明这些展出配置就是测试配置。"
+      "前面看的是设备之间怎样少等通信。到了长上下文推理，还要看计算是否在等历史缓存。M4 从模型结构和读取调度两处减少这段等待。",
+      "MSA2 减少需要保存和读取的数据。MFlashKV 让计算与之后要用的缓存读取并行。就像后一道工序要用的材料，可以趁当前工序还在做时先备好。",
+      "这就接回时间缩放：看生成下一个 token 的关键路径，减少必须排队等待的部分。MiniMax 公布了昇腾 950DT 的部署结果，并提到真武 M890 超节点。"
     ],
     "transition": "这个案例压缩了访存等待。再往更大规模走，还要面对哪些系统约束？"
   },

@@ -1,4 +1,10 @@
-# Ignore archived screenshot zips and OS junk
+# Internal handoff notes & local distribution duplicates
+HANDOFF.md
+期末汇报_分发包/
+*_单文件分发版.html
+*_截图版.pptx
 逐页截图_*.zip
+
+# OS junk
 .DS_Store
 Thumbs.db

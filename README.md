@@ -27,13 +27,8 @@
 
 > **在线访问说明**：此前汇报演示期间绑定的自定义域名现已解绑下线。如需完整体验交互动效与演示视频，请直接下载本仓库后**本地离线打开 `index.html`**（零依赖、断网可用），或直接浏览 `docs/` 中的 PDF 分发版。
 
-### 方式一：本地离线打开（推荐，零依赖）
 1. 克隆或下载本仓库压缩包并解压；
 2. 用 **Chrome / Edge** 直接双击打开根目录下的 `index.html` 即可完整播放（断网可用，无需安装额外软件或字体）。
-
-### 方式二：自行一键部署（Vercel / GitHub Pages）
-- **Vercel**：Fork 后导入自己的 Vercel，Framework Preset 保持 `Other`、构建命令留空即可自动部署；如需统计访问人数，可在 Vercel 项目 **Analytics** 标签页开启 Web Analytics。
-- **GitHub Pages**：在仓库 **Settings → Pages → Deploy from a branch (`main` / `/ (root)`)** 开启即可生成在线访问地址。
 
 ---
 

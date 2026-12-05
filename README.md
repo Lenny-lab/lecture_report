@@ -1,5 +1,7 @@
 # 多层电子系统的时间缩放理论（τ-scaling）｜网页版期末汇报课件
 
+![课件封面预览](./docs/cover-preview.png)
+
 > **主论文**：Tingbo He. *A time scaling theory for multi-layer electronic systems*. *Science China Information Sciences*, 2026, 69(8): 183401. [DOI: 10.1007/s11432-026-5028-5](https://doi.org/10.1007/s11432-026-5028-5)  
 > **团队**：吴彦组（李Y、张HZ、张BL）｜2026 年 12 月
 
